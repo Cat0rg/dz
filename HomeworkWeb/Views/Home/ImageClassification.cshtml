@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "Розпізнавання зображень";
+}
+
+<div class="container mt-5">
+    <h2>Класифікація зображень</h2>
+
+    <div class="card shadow-sm p-4 mt-4">
+        <form asp-action="UploadAndPredict" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="imageFile" class="form-label">Оберіть фото для розпізнавання:</label>
+                <input class="form-control" type="file" id="imageFile" name="imageFile" accept="image/*" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Розпізнати</button>
+        </form>
+    </div>
+
+    @if (ViewBag.Prediction != null)
+    {
+        <div class="alert alert-success mt-4">
+            <h4>Результат розпізнавання: @ViewBag.Prediction</h4>
+        </div>
+    }
+</div>
